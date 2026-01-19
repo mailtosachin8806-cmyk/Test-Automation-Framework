@@ -3,11 +3,14 @@ package com.utility;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -134,11 +137,39 @@ public abstract class BrowserUtility {
 		element.sendKeys(textToEnter);
 	}
 	
+	public void enterSpecialKey(By locator, Keys keyToEnter)
+	{
+		logger.info("Finding the Element with the locator " + locator);
+		WebElement element = driver.get().findElement(locator);
+		logger.info("Element found and now enter special key " + keyToEnter );
+		element.sendKeys(keyToEnter);
+	}
+	
+	public List<String> getAllVisibleText(By locator)
+	{
+		logger.info("Finding All Element with the locator " + locator);
+		List <WebElement> elementList = driver.get().findElements(locator);
+		logger.info("Element found and now printing the list of Elements");
+		List<String> visibleTextList = new ArrayList<String>();
+		for (WebElement element : elementList)
+		{
+			System.out.println(getVisibleText(element));
+			visibleTextList.add(getVisibleText(element));
+		}
+		return visibleTextList;
+	}
+	
 	public String getVisibleText(By locator)
 	{
 		logger.info("Finding the Element with the locator " + locator);
 		WebElement element = driver.get().findElement(locator);
 		logger.info("Element found and now returning the visible text " + element.getText() );
+		return element.getText();
+	}
+	
+	public String getVisibleText(WebElement element)
+	{
+		logger.info("Returning the visiblr text " + element.getText());
 		return element.getText();
 	}
 	

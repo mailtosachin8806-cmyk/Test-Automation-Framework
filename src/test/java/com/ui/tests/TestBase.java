@@ -18,7 +18,6 @@ public class TestBase {
 	public void setup() {
 		homePage = new HomePage(CHROME);
 		logger.info("load the homepage of websites");
-		
 	}
 	
 	public BrowserUtility getInstance() {
