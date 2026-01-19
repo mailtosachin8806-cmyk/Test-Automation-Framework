@@ -48,6 +48,7 @@ public class LoginTest3 extends TestBase{
 		//	System.out.println(username);
 		
 		assertEquals(homePage.goToLoginPage().doLoginWith(user.getEmailAddress(), user.getPassword()).getUserName(), "Sachin Tawade");
+	
 		
 	}
 }
