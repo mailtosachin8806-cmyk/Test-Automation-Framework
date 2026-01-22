@@ -4,6 +4,10 @@
   <test name="UI Automation Test">
     <classes>
        <class name="com.ui.tests.LoginTest3"/>
+       <class name="com.ui.tests.AddNewFirstAddressTest"/>
+       <class name="com.ui.tests.InvalidCredLoginTest"/>
+       <class name="com.ui.tests.ProductCheckoutTest"/>
+       <class name="com.ui.tests.SearchProductTest"/>
     </classes>
   </test>
 </suite>

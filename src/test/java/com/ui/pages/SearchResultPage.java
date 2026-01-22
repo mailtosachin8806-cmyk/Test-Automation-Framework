@@ -32,7 +32,39 @@ public class SearchResultPage extends BrowserUtility{
 	{
 		List<String> keywords =	Arrays.asList(searchTerm.toLowerCase().split(" "));
 		List<String> productNameList = getAllVisibleText(ALL_PRODUCT_LISTS_NAME);
-		boolean result = productNameList.stream().anyMatch(name -> (keywords.stream().anyMatch(name.toLowerCase()::contains)));
+		boolean result = productNameList.stream()
+				.anyMatch(name -> (keywords.stream().anyMatch(name.toLowerCase()::contains)));
 		return result;
 	}
+	
+	
+	public ProductDetailPage clickOnTheProductAtIndex(int index) {
+		
+		clickOn(getAllElement(ALL_PRODUCT_LISTS_NAME).get(index));
+		ProductDetailPage productDetailPage = new ProductDetailPage(getDriver());
+		return productDetailPage;
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 }

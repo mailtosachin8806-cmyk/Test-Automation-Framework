@@ -18,7 +18,7 @@ public class SearchProductTest extends TestBase{
 	
 	private  MyAccountPage myAccountPage;
 	private static final String SEARCH_TERM = "Printed Summer Dress";
-	@BeforeMethod()
+	@BeforeMethod(description="Valid user login into the application")
 	public void setUp() {
 		myAccountPage=	homePage.goToLoginPage().doLoginWith("focofo1940@jparksky.com","Sachin@1994");
 	}
