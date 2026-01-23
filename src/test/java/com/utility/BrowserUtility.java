@@ -42,7 +42,7 @@ public abstract class BrowserUtility {
 	public BrowserUtility(WebDriver driver) {
 		super();
 		this.driver.set(driver);
-		; // intialize the instance variable driver!!!
+		// intialize the instance variable driver!!!
 		wait = new WebDriverWait(driver, Duration.ofSeconds(30L));
 	}
 

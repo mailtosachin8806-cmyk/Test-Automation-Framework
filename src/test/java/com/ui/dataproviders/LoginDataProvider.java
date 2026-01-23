@@ -31,9 +31,7 @@ public class LoginDataProvider {
 		dataReturn.add(new Object[] {user});
 	}
 		return dataReturn.iterator();
-
 	}
-	
 	
 	@DataProvider(name="LoginTestCSVDataProvider")
 	public Iterator<User> loginCSVDataProvider() {
